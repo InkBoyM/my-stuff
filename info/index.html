@@ -43,7 +43,7 @@
   }
   #dm-toggle:hover { opacity: 1; }
 </style>
-<link rel="stylesheet" href="../m3e.css">
+<link rel="stylesheet" href="../m3e.css?v=2">
 </head>
 <body>
   <a class="back" href="../">← back</a>
@@ -95,6 +95,6 @@
     document.getElementById('dm-toggle').addEventListener('click', function() { var d = html.classList.contains('dark'); localStorage.setItem('theme', d ? 'light' : 'dark'); applyTheme(!d); });
   })();
 </script>
-<script src="../m3e.js" data-root="../"></script>
+<script src="../m3e.js?v=2" data-root="../"></script>
 </body>
 </html>

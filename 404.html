@@ -41,7 +41,7 @@
     if (localStorage.getItem('site-style') === 'og') document.documentElement.classList.add('m3e-og');
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="/m3e.css">
+<link rel="stylesheet" href="/m3e.css?v=2">
 </head>
 <body>
   <div class="m3e-404-card">
@@ -62,6 +62,6 @@
     document.getElementById('dm-toggle').addEventListener('click', function() { var d = html.classList.contains('dark'); localStorage.setItem('theme', d ? 'light' : 'dark'); applyTheme(!d); });
   })();
 </script>
-<script src="/m3e.js" data-root="/"></script>
+<script src="/m3e.js?v=2" data-root="/"></script>
 </body>
 </html>
