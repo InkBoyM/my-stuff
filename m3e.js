@@ -210,4 +210,41 @@
       } catch (e) {}
     });
   }
+
+  var copyButtons = document.querySelectorAll('[data-m3e-copy]');
+  copyButtons.forEach(function (btn) {
+    var defaultLabel = btn.textContent;
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-m3e-copy');
+      function done() {
+        btn.textContent = 'Copied!';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = defaultLabel;
+        }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text, done);
+        });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      cb();
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
 })();
