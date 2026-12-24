@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info</title>
+<meta name="description" content="Site info and style switch for InkBoyM.">
+<meta name="author" content="Yehonathan Twig">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://inkboym.org/info/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    if (localStorage.getItem('site-style') === 'og') document.documentElement.classList.add('m3e-og');
+  } catch (e) {}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: monospace; font-size: 14px; background: #fff; color: #111; padding: 32px; max-width: 680px; opacity: 0; animation: fadein 0.18s ease forwards; }
+  @keyframes fadein { to { opacity: 1; } }
+  h1 { font-size: 1.1em; font-weight: bold; margin-bottom: 16px; }
+  .back { display: block; margin-bottom: 24px; color: #111; text-decoration: none; font-size: 0.9em; }
+  .back:hover { text-decoration: underline; }
+  .section { border-top: 1px solid #ccc; padding: 16px 0; }
+  .section:last-child { border-bottom: 1px solid #ccc; }
+  .section h2 { font-size: 1em; font-weight: bold; margin-bottom: 8px; }
+  a { color: #111; }
+</style>
+<style id="dm-style">
+  html.dark body { background: #111; color: #eee; }
+  html.dark a { color: #eee; }
+  html.dark .back { color: #eee; }
+  html.dark .section { border-top-color: #444; }
+  html.dark .section:last-child { border-bottom-color: #444; }
+  #dm-toggle {
+    position: fixed; top: 18px; right: 18px;
+    background: none; border: 1px solid currentColor; border-radius: 4px;
+    padding: 5px 7px; cursor: pointer; color: inherit;
+    line-height: 0; opacity: 0.7; z-index: 9999; transition: opacity 0.15s;
+  }
+  #dm-toggle:hover { opacity: 1; }
+</style>
+<link rel="stylesheet" href="../m3e.css">
+</head>
+<body>
+  <a class="back" href="../">← back</a>
+  <h1>Info</h1>
+
+  <main>
+    <section class="section">
+      <h2>Style</h2>
+      <label class="m3e-switch-row" for="m3e-og-switch">
+        <span class="m3e-switch-text">
+          <span class="m3e-switch-title">OG style</span>
+          <span class="m3e-switch-desc">Switch back to the original monospace style</span>
+        </span>
+        <span class="m3e-switch">
+          <input type="checkbox" role="switch" id="m3e-og-switch">
+          <span class="m3e-switch-track"></span>
+          <span class="m3e-switch-thumb"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="section">
+      <h2>About this site</h2>
+      <ul class="m3e-meta-list">
+        <li class="m3e-meta-row"><span>Version</span><span class="m3e-meta-val">v2.1.0</span></li>
+        <li class="m3e-meta-row"><span>Last updated</span><span class="m3e-meta-val">December 24, 2026</span></li>
+      </ul>
+    </section>
+  </main>
+
+<button id="dm-toggle" aria-label="Toggle dark mode">
+  <svg id="dm-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+  <svg id="dm-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</button>
+<script>
+  (function() {
+    var html = document.documentElement, moon = document.getElementById('dm-moon'), sun = document.getElementById('dm-sun');
+    function applyTheme(dark) { html.classList.toggle('dark', dark); moon.style.display = dark ? 'none' : ''; sun.style.display = dark ? '' : 'none'; }
+    applyTheme(localStorage.getItem('theme') === 'dark');
+    document.getElementById('dm-toggle').addEventListener('click', function() { var d = html.classList.contains('dark'); localStorage.setItem('theme', d ? 'light' : 'dark'); applyTheme(!d); });
+  })();
+</script>
+<script src="../m3e.js" data-root="../"></script>
+</body>
+</html>

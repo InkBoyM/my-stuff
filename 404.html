@@ -32,11 +32,23 @@
   }
   #dm-toggle:hover { opacity: 1; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+<script>
+  try {
+    if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+    if (localStorage.getItem('site-style') === 'og') document.documentElement.classList.add('m3e-og');
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="/m3e.css">
 </head>
 <body>
-  <h1>404</h1>
-  <p>Nothing here! For now.....</p>
-  <a class="btn" href="/">← go home</a>
+  <div class="m3e-404-card">
+    <h1>404</h1>
+    <p>Nothing here! For now.....</p>
+    <a class="btn" href="/">← go home</a>
+  </div>
 
 <button id="dm-toggle" aria-label="Toggle dark mode">
   <svg id="dm-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
@@ -50,5 +62,6 @@
     document.getElementById('dm-toggle').addEventListener('click', function() { var d = html.classList.contains('dark'); localStorage.setItem('theme', d ? 'light' : 'dark'); applyTheme(!d); });
   })();
 </script>
+<script src="/m3e.js" data-root="/"></script>
 </body>
 </html>
