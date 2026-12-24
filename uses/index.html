@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uses</title>
+<meta name="description" content="The stuff I use every day.">
+<meta name="author" content="Yehonathan Twig">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://inkboym.org/uses/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://inkboym.org/uses/">
+<meta property="og:title" content="Uses — InkBoyM">
+<meta property="og:description" content="The stuff I use every day.">
+<meta property="og:site_name" content="InkBoyM">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: monospace; font-size: 14px; background: #fff; color: #111; padding: 32px; max-width: 680px; opacity: 0; animation: fadein 0.18s ease forwards; }
+  @keyframes fadein { to { opacity: 1; } }
+  h1 { font-size: 1.1em; font-weight: bold; margin-bottom: 4px; }
+  .subtitle { font-size: 0.9em; color: #666; margin-bottom: 24px; }
+  .back { display: block; margin-bottom: 24px; color: #111; text-decoration: none; font-size: 0.9em; }
+  .back:hover { text-decoration: underline; }
+  .section { border-top: 1px solid #ccc; padding: 16px 0; }
+  .section:last-child { border-bottom: 1px solid #ccc; }
+  .section h2 { font-size: 1em; font-weight: bold; margin-bottom: 6px; }
+  .section p { line-height: 1.5; color: #333; }
+  .section ul { list-style: none; }
+  .section li { line-height: 1.5; color: #333; margin-bottom: 4px; }
+  .section li:last-child { margin-bottom: 0; }
+  .section li::before { content: "- "; color: #666; }
+  .label { color: #111; font-weight: bold; }
+  a { color: #111; }
+</style>
+
+<style id="dm-style">
+  html.dark body { background: #111; color: #eee; }
+  html.dark a { color: #eee; }
+  html.dark .back { color: #eee; }
+  html.dark .subtitle { color: #999; }
+  html.dark .section { border-top-color: #444; }
+  html.dark .section:last-child { border-bottom-color: #444; }
+  html.dark .section p, html.dark .section li { color: #bbb; }
+  html.dark .section li::before { color: #999; }
+  html.dark .label { color: #eee; }
+  #dm-toggle {
+    position: fixed; top: 18px; right: 18px;
+    background: none; border: 1px solid currentColor; border-radius: 4px;
+    padding: 5px 7px; cursor: pointer; color: inherit;
+    line-height: 0; opacity: 0.7; z-index: 9999; transition: opacity 0.15s;
+  }
+  #dm-toggle:hover { opacity: 1; }
+</style>
+</head>
+<body>
+  <a class="back" href="../">← back</a>
+  <h1>Uses</h1>
+  <div class="subtitle">The stuff I use every day.</div>
+
+  <main>
+    <section class="section">
+      <h2>Main PC</h2>
+      <p>Intel Core i5 11th gen, RTX 3070, 16 GB DDR4, 512 GB + 2 TB SSD</p>
+    </section>
+
+    <section class="section">
+      <h2>Laptops</h2>
+      <ul>
+        <li><span class="label">Main:</span> ASUS TUF A16 Advantage Edition, Ryzen 7, RX 7700S</li>
+        <li><span class="label">Secondary:</span> Samsung Galaxy Book6 (base model)</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Desk and audio</h2>
+      <ul>
+        <li><span class="label">Monitor:</span> LG 27UD68-P, 27-inch 4K IPS</li>
+        <li><span class="label">Mouse:</span> Logitech MX Master 3S</li>
+        <li><span class="label">Keyboard:</span> Womier SK80 (default setup)</li>
+        <li><span class="label">Headphones:</span> Soundcore Life Q30</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Mobile</h2>
+      <ul>
+        <li>Samsung Galaxy S24+ (Jade Green, 512 GB)</li>
+        <li>Galaxy Tab S10 FE</li>
+        <li>Galaxy Watch7</li>
+        <li>Galaxy Buds3 Pro</li>
+        <li>Galaxy SmartTag2</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Software</h2>
+      <ul>
+        <li>Windows 11 and CachyOS dual boot</li>
+        <li>Firefox</li>
+        <li>VS Code</li>
+        <li>DaVinci Resolve Studio</li>
+      </ul>
+    </section>
+  </main>
+
+<button id="dm-toggle" aria-label="Toggle dark mode">
+  <svg id="dm-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+  <svg id="dm-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</button>
+<script>
+  (function() {
+    var html = document.documentElement, moon = document.getElementById('dm-moon'), sun = document.getElementById('dm-sun');
+    function applyTheme(dark) { html.classList.toggle('dark', dark); moon.style.display = dark ? 'none' : ''; sun.style.display = dark ? '' : 'none'; }
+    applyTheme(localStorage.getItem('theme') === 'dark');
+    document.getElementById('dm-toggle').addEventListener('click', function() { var d = html.classList.contains('dark'); localStorage.setItem('theme', d ? 'light' : 'dark'); applyTheme(!d); });
+  })();
+</script>
+</body>
+</html>
